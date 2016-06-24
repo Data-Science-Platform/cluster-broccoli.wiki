@@ -222,7 +222,8 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
       "port": 8000
     }
   }
-}```
+}
+```
 
 #### POST
 
