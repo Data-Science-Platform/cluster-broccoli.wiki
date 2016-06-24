@@ -4,6 +4,10 @@ Cluster Broccoli provides an RESTful HTTP API for managing templates and instanc
 
 There are two nouns in Cluster Broccoli: Templates and instances. A template is used to spawn new instances replacing variables with specified values. An instance has a status and a set of services. Cluster Broccoli queries Nomad for getting the status of an instance, while using Consul for discovering services associated with it.
 
+## Table of Contents
+
+* [Templates](#templates)
+
 ## Templates
 
 A template defines the structure of a Nomad job. It consists of an ID, a description, the Nomad job JSON template  including variable parameters.
