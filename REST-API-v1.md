@@ -7,6 +7,11 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 ## Table of Contents
 
 * [Templates](#templates)
+  * [/api/v1/templates](#apiv1templates)
+  * [/api/v1/templates/\<templateId\>](#apiv1templatestemplateid)
+* [Instances](#instances)
+  * [/api/v1/instances](#apiv1instances)
+  * [/api/v1/instances/\<instanceId\>](#apiv1instancesinstanceid)
 
 ## Templates
 
