@@ -6,7 +6,7 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 
 ## Templates
 
-A template defines the structure of a Nomad job. It consists of an ID, a description, the Nomad job JSON including variable parameters.
+A template defines the structure of a Nomad job. It consists of an ID, a description, the Nomad job JSON template  including variable parameters.
 
 ### /api/v1/templates
 
