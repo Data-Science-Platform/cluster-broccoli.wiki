@@ -138,6 +138,14 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
         "port": 8000
       }
     }
+  },
+  {
+    "id": "my-http",
+    "parameterValues": {
+      "id": "my-http"
+    },
+    "status": "stopped",
+    "services": {}
   }
 ]
 ```
