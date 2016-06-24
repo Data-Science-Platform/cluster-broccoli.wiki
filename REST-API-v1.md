@@ -32,7 +32,7 @@ The specific templates endpoint is used to get more detailed information about a
 
 #### GET
 
-**Description:** Queries a single template for a description, the `template.json` content and a list of customizable variables.
+**Description:** Queries a single template for a description, the `template.json` content and a list of customizable parameters.
 
 **Parameters:** None.
 
