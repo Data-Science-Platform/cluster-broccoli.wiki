@@ -39,7 +39,29 @@ curl 'localhost:9000/api/v1/templates'
 ```
 
 ```json
-
+[
+  {
+    "id": "http-server",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "id": "jupyter",
+    "description": "Open source, interactive data science and scientific computing across over 40 programming languages.",
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "id": "zeppelin",
+    "description": "A web-based notebook that enables interactive data analytics.\nYou can make beautiful data-driven, interactive and collaborative documents with SQL, Scala and more.",
+    "parameters": [
+      "id"
+    ]
+  }
+]
 ```
 
 ### /api/v1/templates/\<templateId\>
@@ -66,7 +88,6 @@ curl 'localhost:9000/api/v1/templates/jupyter'
 ```json
 {
   "id": "jupyter",
-  "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\", ... \n}",
   "description": "Open source, interactive data science and scientific computing across over 40 programming languages.",
   "parameters": [
     "id"
@@ -104,14 +125,6 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 [
   {
     "id": "my-http-server",
-    "template": {
-      "id": "http-server",
-      "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... \n} \n}",
-      "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
-      "parameters": [
-        "id"
-      ]
-    },
     "parameterValues": {
       "id": "my-http-server"
     },
@@ -153,14 +166,6 @@ curl -H 'Content-Type: application/json' \
 ```json
 {
   "id": "my-http",
-  "template": {
-    "id": "http-server",
-    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n }",
-    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
-    "parameters": [
-      "id"
-    ]
-  },
   "parameterValues": {
     "id": "my-http"
   },
@@ -195,14 +200,6 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
 ```json
 {
   "id": "my-http-server",
-  "template": {
-    "id": "http-server",
-    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n}",
-    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
-    "parameters": [
-      "id"
-    ]
-  },
   "parameterValues": {
     "id": "my-http-server"
   },
@@ -215,8 +212,7 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
       "port": 8000
     }
   }
-}
-```
+}```
 
 #### POST
 
@@ -242,19 +238,18 @@ curl -H 'Content-Type: application/json' \
 ```json
 {
   "id": "my-http-server",
-  "template": {
-    "id": "http-server",
-    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n }",
-    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
-    "parameters": [
-      "id"
-    ]
-  },
   "parameterValues": {
     "id": "my-http-server"
   },
   "status": "pending",
-  "services": {}
+  "services": {
+    "my-http-server-web-ui": {
+      "name": "my-http-server-web-ui",
+      "protocol": "http",
+      "address": "127.0.0.1",
+      "port": 8000
+    }
+  }
 }
 ```
 
