@@ -6,7 +6,7 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 
 ## Templates
 
-[TODO: Describe what a template is and what it consists of]
+A template defines the structure of a Nomad job. It consists of an ID, a description, the Nomad job JSON including variable parameters.
 
 ### /api/v1/templates
 
@@ -18,7 +18,13 @@ The general templates endpoint is used to query existing templates. Templates ar
 
 **Parameters:** None.
 
-**Returns:**
+**Example query:**
+
+```sh
+curl 'localhost:9000/api/v1/templates'
+```
+
+**Example return value:**
 
 ```json
 [
@@ -28,7 +34,7 @@ The general templates endpoint is used to query existing templates. Templates ar
 ]
 ```
 
-### /api/v1/templates/<templateId>
+### /api/v1/templates/\<templateId\>
 
 The specific templates endpoint is used to get more detailed information about a template.
 
@@ -38,7 +44,12 @@ The specific templates endpoint is used to get more detailed information about a
 
 **Parameters:** None.
 
-**Returns:**
+**Example query:** 
+
+```sh
+curl 'localhost:9000/api/v1/templates/jupyter'
+```
+**Example return value:**
 
 ```json
 {
@@ -53,7 +64,7 @@ The specific templates endpoint is used to get more detailed information about a
 
 ## Instances
 
-[TODO: What is an instance and what does it contain?]
+An instance represents a template with all parameter values being set. It is used to submit a Nomad job to the cluster. It consists of an ID, the template it is derived from, a parameter value mapping, a status, and a list of services.
 
 ### /api/v1/instances
 
@@ -68,18 +79,42 @@ The general instances endpoint is used to get all created instances.
 **Example query:**
 
 ```sh
-curl 'localhost:9000/api/v1/instances?templateId=jupyter'
+curl 'localhost:9000/api/v1/instances?templateId=http-server'
 ```
 
 **Example return value:**
 
 ```json
-
+[
+  {
+    "id": "my-http-server",
+    "template": {
+      "id": "http-server",
+      "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... \n} \n}",
+      "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+      "parameters": [
+        "id"
+      ]
+    },
+    "parameterValues": {
+      "id": "my-http-server"
+    },
+    "status": "running",
+    "services": {
+      "my-http-server-web-ui": {
+        "name": "my-http-server-web-ui",
+        "protocol": "http",
+        "address": "127.0.0.1",
+        "port": 8000
+      }
+    }
+  }
+]
 ```
 
 #### POST
 
-### /api/v1/instances/<instanceId>
+### /api/v1/instances/\<instanceId\>
 
 #### GET
 
