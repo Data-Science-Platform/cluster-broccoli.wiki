@@ -177,7 +177,52 @@ curl -H 'Content-Type: application/json' \
 
 ### /api/v1/instances/\<instanceId\>
 
+The specific instances endpoint is used to query a single instance.
+
 #### GET
+
+**Description:** Lists all created instances.
+
+**Parameters:** None.
+
+**Example query:**
+
+```sh
+curl 'localhost:9000/api/v1/instances/my-http-server'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "id": "my-http-server",
+  "template": {
+    "id": "http-server",
+    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n}",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id"
+    ]
+  },
+  "parameterValues": {
+    "id": "my-http-server"
+  },
+  "status": "running",
+  "services": {
+    "my-http-server-web-ui": {
+      "name": "my-http-server-web-ui",
+      "protocol": "http",
+      "address": "127.0.0.1",
+      "port": 8000
+    }
+  }
+}
+```
 
 #### POST
 
