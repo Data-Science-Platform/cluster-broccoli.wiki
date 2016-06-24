@@ -8,7 +8,23 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 
 ### /api/v1/templates
 
+The templates endpoint is used to query existing templates. Templates are read-only and will be loaded on application start-up.
+
 #### GET
+
+**Description:** List all available templates.
+
+**Parameters:** None.
+
+**Returns:**
+
+```json
+[
+  "http-server",
+  "jupyter",
+  "zeppelin"
+]
+```
 
 ### /api/v1/templates/<templateId>
 
@@ -27,3 +43,5 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 #### GET
 
 #### POST
+
+#### DELETE
