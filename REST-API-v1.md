@@ -23,7 +23,7 @@ The general templates endpoint is used to query existing templates. Templates ar
 
 #### GET
 
-**Description:** List all available templates.
+**Description:** Lists all available templates.
 
 **Parameters:** None.
 
@@ -136,7 +136,7 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 
 #### POST
 
-**Description:** Create new instance.
+**Description:** Creates a new instance.
 
 **Parameters:** Creation request JSON (`templateId`, `parameters`).
 
@@ -177,11 +177,11 @@ curl -H 'Content-Type: application/json' \
 
 ### /api/v1/instances/\<instanceId\>
 
-The specific instances endpoint is used to query a single instance.
+The specific instances endpoint is used to get details about, change the status of and delete single instances.
 
 #### GET
 
-**Description:** Lists all created instances.
+**Description:** Queries a single instance.
 
 **Parameters:** None.
 
@@ -226,4 +226,58 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
 
 #### POST
 
+**Description:** Sends a status update request to an instance.
+
+**Parameters:** `desiredStatus`.
+
+**Example query:**
+
+```sh
+curl -H 'Content-Type: application/json' \
+  -X POST -d '"running"' \
+  'http://localhost:9000/api/v1/instances/my-http-server'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "id": "my-http-server",
+  "template": {
+    "id": "http-server",
+    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n }",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id"
+    ]
+  },
+  "parameterValues": {
+    "id": "my-http-server"
+  },
+  "status": "pending",
+  "services": {}
+}
+```
+
 #### DELETE
+
+**Description:** Stops and deletes an instance.
+
+**Parameters:** None.
+
+**Example query:**
+
+```sh
+curl -X DELETE 'localhost:9000/api/v1/instances/my-http-server'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+```
