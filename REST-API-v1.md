@@ -26,6 +26,11 @@ curl 'localhost:9000/api/v1/templates'
 
 **Example return value:**
 
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
+
 ```json
 [
   "http-server",
@@ -51,6 +56,10 @@ curl 'localhost:9000/api/v1/templates/jupyter'
 ```
 **Example return value:**
 
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
 ```json
 {
   "id": "jupyter",
@@ -68,7 +77,7 @@ An instance represents a template with all parameter values being set. It is use
 
 ### /api/v1/instances
 
-The general instances endpoint is used to get all created instances.
+The general instances endpoint is used to get all created instances, as well as creating new instances.
 
 #### GET
 
@@ -84,6 +93,10 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 
 **Example return value:**
 
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
 ```json
 [
   {
@@ -113,6 +126,45 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 ```
 
 #### POST
+
+**Description:** Create new instance.
+
+**Parameters:** Creation request JSON (`templateId`, `parameters`).
+
+**Example query:**
+
+```sh
+curl -H 'Content-Type: application/json' \
+  -X POST -d '{ "templateId": "http-server", "parameters": { "id": "my-http" } }' \
+  'http://localhost:9000/api/v1/instances'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 201 Created
+< Location: /api/v1/instances/my-http
+< Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "id": "my-http",
+  "template": {
+    "id": "http-server",
+    "template": "{\n    \"Job\": {\n        \"Region\": \"global\",\n        \"ID\": \"{{id}}\",\n ... }\n }",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id"
+    ]
+  },
+  "parameterValues": {
+    "id": "my-http"
+  },
+  "status": "stopped",
+  "services": {}
+}
+```
 
 ### /api/v1/instances/\<instanceId\>
 
