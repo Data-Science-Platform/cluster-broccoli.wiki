@@ -64,7 +64,7 @@ curl 'localhost:9000/api/v1/templates/jupyter'
 
 ## Instances
 
-An instance represents a template with all parameter values being set. It is used to submit a Nomad job to the cluster. It consists of an ID, the template it is derived from, a parameter value mapping, a status, and a list of services.
+An instance represents a template with all parameter values being set. It is used to submit a Nomad job to the cluster. It consists of an ID, the template it is derived from, a parameter value mapping, a status, and a set of services.
 
 ### /api/v1/instances
 
