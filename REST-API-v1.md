@@ -39,11 +39,7 @@ curl 'localhost:9000/api/v1/templates'
 ```
 
 ```json
-[
-  "http-server",
-  "jupyter",
-  "zeppelin"
-]
+
 ```
 
 ### /api/v1/templates/\<templateId\>
