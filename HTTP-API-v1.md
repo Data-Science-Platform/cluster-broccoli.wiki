@@ -44,7 +44,8 @@ curl 'localhost:9000/api/v1/templates'
     "id": "http-server",
     "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
     "parameters": [
-      "id"
+      "id",
+      "cpu"
     ]
   },
   {
@@ -128,7 +129,8 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
   {
     "id": "my-http-server",
     "parameterValues": {
-      "id": "my-http-server"
+      "id": "my-http-server",
+      "cpu": "250"
     },
     "status": "running",
     "services": {
@@ -161,7 +163,7 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 
 ```sh
 curl -H 'Content-Type: application/json' \
-  -X POST -d '{ "templateId": "http-server", "parameters": { "id": "my-http" } }' \
+  -X POST -d '{ "templateId": "http-server", "parameters": { "id": "my-http", "cpu": "250" } }' \
   'http://localhost:9000/api/v1/instances'
 ```
 
@@ -177,7 +179,8 @@ curl -H 'Content-Type: application/json' \
 {
   "id": "my-http",
   "parameterValues": {
-    "id": "my-http"
+    "id": "my-http",
+    "cpu": "250"
   },
   "status": "stopped",
   "services": {}
@@ -211,7 +214,8 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
 {
   "id": "my-http-server",
   "parameterValues": {
-    "id": "my-http-server"
+    "id": "my-http-server",
+    "cpu": "250"
   },
   "status": "running",
   "services": {
@@ -250,7 +254,8 @@ curl -H 'Content-Type: application/json' \
 {
   "id": "my-http-server",
   "parameterValues": {
-    "id": "my-http-server"
+    "id": "my-http-server",
+    "cpu": "250"
   },
   "status": "pending",
   "services": {
