@@ -127,25 +127,10 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
 ```json
 [
   {
-    "id": "my-http-server",
-    "parameterValues": {
-      "id": "my-http-server",
-      "cpu": "250"
-    },
-    "status": "running",
-    "services": {
-      "my-http-server-web-ui": {
-        "name": "my-http-server-web-ui",
-        "protocol": "http",
-        "address": "127.0.0.1",
-        "port": 8000
-      }
-    }
-  },
-  {
     "id": "my-http",
     "parameterValues": {
-      "id": "my-http"
+      "id": "my-http",
+      "cpu": "250"
     },
     "status": "stopped",
     "services": {}
@@ -200,7 +185,7 @@ The specific instances endpoint is used to get details about, change the status 
 **Example query:**
 
 ```sh
-curl 'localhost:9000/api/v1/instances/my-http-server'
+curl 'localhost:9000/api/v1/instances/my-http'
 ```
 
 **Example return value:**
@@ -212,38 +197,31 @@ curl 'localhost:9000/api/v1/instances/my-http-server'
 
 ```json
 {
-  "id": "my-http-server",
+  "id": "my-http",
   "parameterValues": {
-    "id": "my-http-server",
+    "id": "my-http",
     "cpu": "250"
   },
-  "status": "running",
-  "services": {
-    "my-http-server-web-ui": {
-      "name": "my-http-server-web-ui",
-      "protocol": "http",
-      "address": "127.0.0.1",
-      "port": 8000
-    }
-  }
+  "status": "stopped",
+  "services": {}
 }
 ```
 
 #### POST
 
-**Description:** Sends a status update request to an instance.
+**Description:** Updates an instance. You can either change the status or update the parameter values.
 
-**Parameters:** `desiredStatus`.
+**Parameters:** `status`, `parameterValues`.
 
-**Example query:**
+**Example query for status update:**
 
 ```sh
-curl -H 'Content-Type: application/json' \
-  -X POST -d '"running"' \
-  'http://localhost:9000/api/v1/instances/my-http-server'
+curl -v -H 'Content-Type: application/json' \
+  -X POST -d '{ "status": "running" }' \
+  'http://localhost:9000/api/v1/instances/my-http'
 ```
 
-**Example return value:**
+**Example return value for status update:**
 
 ```
 < HTTP/1.1 200 OK
@@ -252,18 +230,53 @@ curl -H 'Content-Type: application/json' \
 
 ```json
 {
-  "id": "my-http-server",
+  "id": "my-http",
   "parameterValues": {
-    "id": "my-http-server",
+    "id": "my-http",
     "cpu": "250"
   },
-  "status": "pending",
+  "status": "stopped",
+  "services": {}
+}
+```
+
+**Example query for parameter values update:**
+
+```sh
+curl -v -H 'Content-Type: application/json' \
+  -X POST -d '{ "parameterValues": { "id": "my-http", "cpu": "50" } }' \
+  'http://localhost:9000/api/v1/instances/my-http'
+```
+
+**Example return value for parameter values update:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "id": "my-http",
+  "parameterValues": {
+    "id": "my-http",
+    "cpu": "50"
+  },
+  "status": "running",
   "services": {
-    "my-http-server-web-ui": {
-      "name": "my-http-server-web-ui",
+    "my-http-web-ui-1": {
+      "name": "my-http-web-ui-1",
       "protocol": "http",
       "address": "127.0.0.1",
-      "port": 8000
+      "port": 8000,
+      "status": "passing"
+    },
+    "my-http-web-ui-2": {
+      "name": "my-http-web-ui-2",
+      "protocol": "http",
+      "address": "127.0.0.1",
+      "port": 8000,
+      "status": "failing"
     }
   }
 }
@@ -278,7 +291,7 @@ curl -H 'Content-Type: application/json' \
 **Example query:**
 
 ```sh
-curl -X DELETE 'localhost:9000/api/v1/instances/my-http-server'
+curl -X DELETE 'localhost:9000/api/v1/instances/my-http'
 ```
 
 **Example return value:**
