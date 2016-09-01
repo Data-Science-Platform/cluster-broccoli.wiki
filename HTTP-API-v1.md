@@ -46,21 +46,24 @@ curl 'localhost:9000/api/v1/templates'
     "parameters": [
       "id",
       "cpu"
-    ]
+    ],
+    "version": "f88dbbdc8249b8e5075598e165aec527"
   },
   {
     "id": "jupyter",
     "description": "Open source, interactive data science and scientific computing across over 40 programming languages.",
     "parameters": [
       "id"
-    ]
+    ],
+    "version": "2c64126e09b72abd1a46f6db5b296221"
   },
   {
     "id": "zeppelin",
     "description": "A web-based notebook that enables interactive data analytics.\nYou can make beautiful data-driven, interactive and collaborative documents with SQL, Scala and more.",
     "parameters": [
       "id"
-    ]
+    ],
+    "version": "6f983b4ea4e12344e73f450fa9201243"
   }
 ]
 ```
@@ -93,7 +96,8 @@ curl 'localhost:9000/api/v1/templates/jupyter'
   "description": "Open source, interactive data science and scientific computing across over 40 programming languages.",
   "parameters": [
     "id"
-  ]
+  ],
+  "version": "2c64126e09b72abd1a46f6db5b296221"
 }
 ```
 
@@ -132,8 +136,12 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
       "id": "my-http",
       "cpu": "250"
     },
-    "status": "stopped",
-    "services": {}
+    "status": "unknown",
+    "services": {},
+    "template": {
+      "version": "f88dbbdc8249b8e5075598e165aec527",
+      "id": "http-server"
+    }
   }
 ]
 ```
@@ -168,7 +176,11 @@ curl -H 'Content-Type: application/json' \
     "cpu": "250"
   },
   "status": "stopped",
-  "services": {}
+  "services": {},
+  "template": {
+    "version": "f88dbbdc8249b8e5075598e165aec527",
+    "id": "http-server"
+  }
 }
 ```
 
@@ -202,8 +214,12 @@ curl 'localhost:9000/api/v1/instances/my-http'
     "id": "my-http",
     "cpu": "250"
   },
-  "status": "stopped",
-  "services": {}
+  "status": "unknown",
+  "services": {},
+  "template": {
+    "version": "f88dbbdc8249b8e5075598e165aec527",
+    "id": "http-server"
+  }
 }
 ```
 
@@ -235,8 +251,27 @@ curl -v -H 'Content-Type: application/json' \
     "id": "my-http",
     "cpu": "250"
   },
-  "status": "stopped",
-  "services": {}
+  "status": "running",
+  "services": {
+    "my-http-web-ui-1": {
+      "name": "my-http-web-ui-1",
+      "protocol": "",
+      "address": "",
+      "port": 80,
+      "status": "unknown"
+    },
+    "my-http-web-ui-2": {
+      "name": "my-http-web-ui-2",
+      "protocol": "",
+      "address": "",
+      "port": 80,
+      "status": "unknown"
+    }
+  },
+  "template": {
+    "version": "f88dbbdc8249b8e5075598e165aec527",
+    "id": "http-server"
+  }
 }
 ```
 
@@ -266,18 +301,22 @@ curl -v -H 'Content-Type: application/json' \
   "services": {
     "my-http-web-ui-1": {
       "name": "my-http-web-ui-1",
-      "protocol": "http",
-      "address": "127.0.0.1",
-      "port": 8000,
-      "status": "passing"
+      "protocol": "",
+      "address": "",
+      "port": 80,
+      "status": "unknown"
     },
     "my-http-web-ui-2": {
       "name": "my-http-web-ui-2",
-      "protocol": "http",
-      "address": "127.0.0.1",
-      "port": 8000,
-      "status": "failing"
+      "protocol": "",
+      "address": "",
+      "port": 80,
+      "status": "unknown"
     }
+  },
+  "template": {
+    "version": "f88dbbdc8249b8e5075598e165aec527",
+    "id": "http-server"
   }
 }
 ```
