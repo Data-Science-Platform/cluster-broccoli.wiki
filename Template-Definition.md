@@ -12,11 +12,9 @@ templates
 │   ├── description.txt
 │   └── template.json
 ├── jupyter
-│   ├── template.hcl
 │   └── template.json
 └── zeppelin
     ├── description.txt
-    ├── template.hcl
     └── template.json
 ```
 
