@@ -10,6 +10,8 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 * [Instances](#instances)
   * [/api/v1/instances](#apiv1instances)
   * [/api/v1/instances/\<instanceId\>](#apiv1instancesinstanceid)
+* [About Cluster Broccoli](#about)
+  * [/api/v1/about](#apiv1about)
 
 ## Templates
 
@@ -337,4 +339,42 @@ curl -X DELETE 'localhost:9000/api/v1/instances/my-http'
 
 ```
 < HTTP/1.1 200 OK
+```
+
+## About
+
+### /api/v1/about
+
+You can query the about endpoint to get some information about your Broccoli deployment.
+
+#### GET
+
+**Description:** Returns information about Cluster Broccoli.
+
+**Example query:**
+
+```sh
+curl 'localhost:9000/api/v1/about'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "project": {
+    "name": "Cluster Broccoli",
+    "version": "0.4.0"
+  },
+  "scala": {
+    "version": "2.10.6"
+  },
+  "sbt": {
+    "version": "0.13.11"
+  }
+}
 ```
