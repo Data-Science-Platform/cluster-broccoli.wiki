@@ -49,6 +49,12 @@ curl 'localhost:9000/api/v1/templates'
       "id",
       "cpu"
     ],
+    "parameterInfos": {
+      "cpu": {
+        "name": "cpu",
+        "default": "100"
+      }
+    },
     "version": "f88dbbdc8249b8e5075598e165aec527"
   },
   {
@@ -57,14 +63,16 @@ curl 'localhost:9000/api/v1/templates'
     "parameters": [
       "id"
     ],
+    "parameterInfos": {},
     "version": "2c64126e09b72abd1a46f6db5b296221"
   },
   {
     "id": "zeppelin",
-    "description": "A web-based notebook that enables interactive data analytics.\nYou can make beautiful data-driven, interactive and collaborative documents with SQL, Scala and more.",
+    "description": "A web-based notebook that enables interactive data analytics. You can make beautiful data-driven, interactive and collaborative documents with SQL, Scala and more.",
     "parameters": [
       "id"
     ],
+    "parameterInfos": {},
     "version": "6f983b4ea4e12344e73f450fa9201243"
   }
 ]
@@ -99,6 +107,7 @@ curl 'localhost:9000/api/v1/templates/jupyter'
   "parameters": [
     "id"
   ],
+  "parameterInfos": {},
   "version": "2c64126e09b72abd1a46f6db5b296221"
 }
 ```
@@ -138,11 +147,22 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
       "id": "my-http",
       "cpu": "250"
     },
-    "status": "unknown",
+    "status": "stopped",
     "services": {},
     "template": {
-      "version": "f88dbbdc8249b8e5075598e165aec527",
-      "id": "http-server"
+      "id": "http-server",
+      "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+      "parameters": [
+        "id",
+        "cpu"
+      ],
+      "parameterInfos": {
+        "cpu": {
+          "name": "cpu",
+          "default": "100"
+        }
+      },
+      "version": "f88dbbdc8249b8e5075598e165aec527"
     }
   }
 ]
@@ -180,8 +200,19 @@ curl -H 'Content-Type: application/json' \
   "status": "stopped",
   "services": {},
   "template": {
-    "version": "f88dbbdc8249b8e5075598e165aec527",
-    "id": "http-server"
+    "id": "http-server",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id",
+      "cpu"
+    ],
+    "parameterInfos": {
+      "cpu": {
+        "name": "cpu",
+        "default": "100"
+      }
+    },
+    "version": "f88dbbdc8249b8e5075598e165aec527"
   }
 }
 ```
@@ -216,11 +247,22 @@ curl 'localhost:9000/api/v1/instances/my-http'
     "id": "my-http",
     "cpu": "250"
   },
-  "status": "unknown",
+  "status": "stopped",
   "services": {},
   "template": {
-    "version": "f88dbbdc8249b8e5075598e165aec527",
-    "id": "http-server"
+    "id": "http-server",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id",
+      "cpu"
+    ],
+    "parameterInfos": {
+      "cpu": {
+        "name": "cpu",
+        "default": "100"
+      }
+    },
+    "version": "f88dbbdc8249b8e5075598e165aec527"
   }
 }
 ```
@@ -253,26 +295,22 @@ curl -v -H 'Content-Type: application/json' \
     "id": "my-http",
     "cpu": "250"
   },
-  "status": "running",
-  "services": {
-    "my-http-web-ui-1": {
-      "name": "my-http-web-ui-1",
-      "protocol": "",
-      "address": "",
-      "port": 80,
-      "status": "unknown"
-    },
-    "my-http-web-ui-2": {
-      "name": "my-http-web-ui-2",
-      "protocol": "",
-      "address": "",
-      "port": 80,
-      "status": "unknown"
-    }
-  },
+  "status": "pending",
+  "services": {},
   "template": {
-    "version": "f88dbbdc8249b8e5075598e165aec527",
-    "id": "http-server"
+    "id": "http-server",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id",
+      "cpu"
+    ],
+    "parameterInfos": {
+      "cpu": {
+        "name": "cpu",
+        "default": "100"
+      }
+    },
+    "version": "f88dbbdc8249b8e5075598e165aec527"
   }
 }
 ```
@@ -299,26 +337,22 @@ curl -v -H 'Content-Type: application/json' \
     "id": "my-http",
     "cpu": "50"
   },
-  "status": "running",
-  "services": {
-    "my-http-web-ui-1": {
-      "name": "my-http-web-ui-1",
-      "protocol": "",
-      "address": "",
-      "port": 80,
-      "status": "unknown"
-    },
-    "my-http-web-ui-2": {
-      "name": "my-http-web-ui-2",
-      "protocol": "",
-      "address": "",
-      "port": 80,
-      "status": "unknown"
-    }
-  },
+  "status": "pending",
+  "services": {},
   "template": {
-    "version": "f88dbbdc8249b8e5075598e165aec527",
-    "id": "http-server"
+    "id": "http-server",
+    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "parameters": [
+      "id",
+      "cpu"
+    ],
+    "parameterInfos": {
+      "cpu": {
+        "name": "cpu",
+        "default": "100"
+      }
+    },
+    "version": "f88dbbdc8249b8e5075598e165aec527"
   }
 }
 ```
