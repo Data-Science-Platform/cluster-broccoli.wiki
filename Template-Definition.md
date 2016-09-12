@@ -43,6 +43,17 @@ For your convenience you can write the job in [HCL syntax](https://www.nomadproj
 
 Currently you can provide two types of meta information about a template: A description and parameter information.
 
+```json
+{
+  "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+  "parameters": {
+    "cpu": {
+      "default": "100"
+    }
+  }
+}
+```
+
 #### Description
 
 The description can be used to briefly describe your template. It will be shown in the user interface to explain what to expect when creating a new instance based on this template.
