@@ -12,6 +12,8 @@ You can _start_ and _stop_ instances by clicking on the corresponding buttons (â
 
 In order to _change the parameter values_ of an instance, click the edit symbol on the left. Please keep in mind that the changes will only take effect if you resubmit the job (â†º) or restart it.
 
+To update a template of an instance (e.g. when you released a new template versions and want to migrate your running instances), just select the template from the dropdown menu in the edit form. Keep in mind however, that a running instance will keep running in Nomad the same way it was submitted. So in order to physically migrate the running job, you have to resubmit the job after changing the template.
+
 If you want to delete an instance, please use the red button on the left. Note however, that deleting an instance will make Broccoli submit a stop request to Nomad as well.
 
 ## Managing Services
