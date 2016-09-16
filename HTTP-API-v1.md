@@ -269,9 +269,9 @@ curl 'localhost:9000/api/v1/instances/my-http'
 
 #### POST
 
-**Description:** Updates an instance. You can either change the status or update the parameter values.
+**Description:** Updates an instance. You can either change the status, update the parameter values or select a new template of an instance.
 
-**Parameters:** `status`, `parameterValues`.
+**Parameters:** `status`, `parameterValues`, `selectedTemplate`.
 
 **Example query for status update:**
 
