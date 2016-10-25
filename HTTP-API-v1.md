@@ -402,13 +402,16 @@ curl 'localhost:9000/api/v1/about'
 {
   "project": {
     "name": "Cluster Broccoli",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "scala": {
     "version": "2.10.6"
   },
   "sbt": {
     "version": "0.13.11"
+  },
+  "permissions": {
+    "mode": "operator"
   }
 }
 ```
