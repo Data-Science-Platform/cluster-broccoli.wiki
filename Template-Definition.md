@@ -51,7 +51,6 @@ Currently you can provide two types of meta information about a template: A desc
       "default": "100"
     },
     "password": {
-      "default": "guessme",
       "secret": true
     }
   }
@@ -94,7 +93,6 @@ Sometimes you want parameters to be not visible to non-administrators. In this c
 {
   "parameters": {
     "password": {
-      "default": "guessme",
       "secret": true
     }
   }
