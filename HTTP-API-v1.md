@@ -412,6 +412,9 @@ curl 'localhost:9000/api/v1/about'
   },
   "permissions": {
     "mode": "operator"
+  },
+  "nomad": {
+    "jobPrefix": "dev"
   }
 }
 ```
