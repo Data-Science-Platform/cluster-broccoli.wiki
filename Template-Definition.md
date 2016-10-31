@@ -49,6 +49,10 @@ Currently you can provide two types of meta information about a template: A desc
   "parameters": {
     "cpu": {
       "default": "100"
+    },
+    "password": {
+      "default": "guessme",
+      "secret": true
     }
   }
 }
@@ -66,13 +70,32 @@ The description can be used to briefly describe your template. It will be shown 
 
 #### Parameter Information
 
-The template file usually contains different parameters. These parameters can have additional properties like defaults. Use the parameter information section in the `meta.json` to set parameter defaults.
+The template file usually contains different parameters. These parameters can have additional properties.
+
+##### Default Values
+
+In order to avoid having to fill all parameter values on instance creation you can provide default values.
 
 ```json
 {
   "parameters": {
     "cpu": {
       "default": "100"
+    }
+  }
+}
+```
+
+##### Secret Parameters
+
+Sometimes you want parameters to be not visible to non-administrators. In this case you can mark a parameter as 'secret'.
+
+```json
+{
+  "parameters": {
+    "password": {
+      "default": "guessme",
+      "secret": true
     }
   }
 }
