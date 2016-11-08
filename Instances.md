@@ -41,6 +41,4 @@ You can control the time between two requests for job and service status by sett
 When you want to migrate instances from one Broccoli to another you have two options.
 
 1. You migrate the storage (e.g. duplicate the CouchDB database or copy the folder of the file system storage).
-2. You start both Broccolis and request the first Broccoli instance by instance to get recreated on the other Broccoli. Note that this will not preserve instances referencing outdated templates but will attempt to create them with the current version of the templates.
-
-[TODO] Create script to migrate file system `.json` files to CouchDB.
+2. You start both Broccoli instances and use the [broccoli2broccoli.js](https://github.com/FRosner/cluster-broccoli/blob/master/script/broccoli2broccoli.js) script. Note that this will not preserve instances referencing outdated templates but will attempt to create them with the current version of the templates.
