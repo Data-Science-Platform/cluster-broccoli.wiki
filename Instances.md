@@ -23,7 +23,7 @@ For a production setup it is recommended to use the CouchDB back-end. CouchDB us
 
 On startup, Broccoli will check whether the specified database (specified through `broccoli.instances.storage.url`) is reachable. If it does not exist it will attempt to create it.
 
-**Example Configuration**
+**Default Configuration**
 
 ```
 broccoli.instances.storage.type=couchdb
