@@ -10,11 +10,11 @@ If you want to try Broccoli or run it as a single process for development purpos
 
 On startup, Broccoli will lock this folder (by creating a `.lock` file inside) because the file system back-end does not support concurrent access on these files. In case your Broccoli terminated irregularly you might need to check that you have no other Broccoli accessing this folder and delete the `.lock` file manually before restarting. Watch the logs if any data got corrupted or all instances could be loaded correctly. 
 
-**Example Configuration**
+**Default Configuration**
 
 ```
 broccoli.instances.storage.type=fs
-broccoli.instances.storage.url=/instances
+broccoli.instances.storage.url=instances
 ```
 
 ### CouchDB Storage `couchdb`
