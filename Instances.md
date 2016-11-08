@@ -42,3 +42,7 @@ When you want to migrate instances from one Broccoli to another you have two opt
 
 1. You migrate the storage (e.g. duplicate the CouchDB database or copy the folder of the file system storage).
 2. You start both Broccoli instances and use the [broccoli2broccoli.js](https://github.com/FRosner/cluster-broccoli/blob/master/script/broccoli2broccoli.js) script. Note that this will not preserve instances referencing outdated templates but will attempt to create them with the current version of the templates.
+
+## Using an Instance Prefix
+
+If you want to limit actions on instances (CRUD) to a specific set matching a prefix, you can configure `broccoli.instances.prefix`. This is useful when having multiple Broccolis for different groups of people as Broccoli is not really multi-tenant at the moment.
