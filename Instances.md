@@ -17,6 +17,30 @@ broccoli.instances.storage.type=fs
 broccoli.instances.storage.url=/instances
 ```
 
-### CouchDB Storage
+### CouchDB Storage `couchdb`
+
+For a production setup it is recommended to use the CouchDB back-end. CouchDB uses optimistic locking so you can actually have multiple Broccoli instances for load balancing or security reasons. Also it is guaranteed that you don't end up with corrupted data if Broccoli dies in the middle of a transaction.
+
+On startup, Broccoli will check whether the specified database (specified through `broccoli.instances.storage.url`) is reachable. If it does not exist it will attempt to create it.
+
+**Example Configuration**
+
+```
+broccoli.instances.storage.type=couchdb
+broccoli.instances.storage.url=http://localhost:5984/broccoli_instances
+```
 
 ## Job and Service Status
+
+Job and service status are obtained periodically from Nomad and Consul. They are cached in-memory inbetween updates and are not persisted. If Nomad or Consul are not reachable, the state will also not be available on Broccoli as soon as the cache gets invalidated.
+
+You can control the time between two requests for job and service status by setting `broccoli.polling.frequency` (in seconds).
+
+## Migrating Instances
+
+When you want to migrate instances from one Broccoli to another you have two options.
+
+1. You migrate the storage (e.g. duplicate the CouchDB database or copy the folder of the file system storage).
+2. You start both Broccolis and request the first Broccoli instance by instance to get recreated on the other Broccoli. Note that this will not preserve instances referencing outdated templates but will attempt to create them with the current version of the templates.
+
+[TODO] Create script to migrate file system `.json` files to CouchDB.
