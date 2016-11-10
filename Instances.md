@@ -1,6 +1,8 @@
 ## Instance Persistence
 
-Broccoli is persisting the instances you create. You can select the desired storage back-end depending on your needs. Currently, there is only one storage back-end supported: `fs`.
+Broccoli is persisting the instances you create. You can select the desired storage back-end depending on your needs. Currently, there are two storage back-ends supported: `fs` and `couchdb`.
+
+You can select which one you like by setting `broccoli.instances.storage.type` to either `fs` or `couchdb`. Please keep in mind that both might need additional configuration.
 
 ### File System Storage `fs`
 
@@ -13,6 +15,19 @@ On startup, Broccoli will lock this folder (by creating a `.lock` file inside) b
 ```
 broccoli.instances.storage.type=fs
 broccoli.instances.storage.url=instances
+```
+
+### CouchDB Storage `couchdb`
+
+For a production setup it is recommended to use the CouchDB back-end. CouchDB uses optimistic locking so you can actually have multiple Broccoli instances for load balancing or security reasons. Also it is guaranteed that you don't end up with corrupted data if Broccoli dies in the middle of a transaction.
+
+On startup, Broccoli will check whether the specified database (specified through `broccoli.instances.storage.url`) is reachable. If it does not exist it will attempt to create it.
+
+**Default Configuration**
+
+```
+broccoli.instances.storage.type=couchdb
+broccoli.instances.storage.url=http://localhost:5984/broccoli_instances
 ```
 
 ## Job and Service Status
