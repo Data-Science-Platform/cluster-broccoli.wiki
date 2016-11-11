@@ -23,7 +23,7 @@ For a production setup it is recommended to use the CouchDB back-end. Also it is
 
 On startup, Broccoli will check whether the specified database (specified through `broccoli.instances.storage.url`) is reachable. If it does not exist it will attempt to create it.
 
-Although it would technically be possible to point two Broccoli instances to the same CouchDB database, it is not recommended because one instance will not see the changes that another instance is making. This is why Broccoli is also locking the CouchDB database and refuses to start if another Broccoli is using it already.
+Although it would technically be possible to point two Broccoli instances to the same CouchDB database, it is not recommended because one instance will not see the changes that another instance is making. This is why Broccoli is also locking the CouchDB database and refuses to start if another Broccoli is using it already. Locking is done by creating a config entry at `/_config/broccoli/<db_name>`.
 
 **Default Configuration**
 
