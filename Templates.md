@@ -1,6 +1,6 @@
 ## Templates Directory
 
-On startup, Cluster Broccoli tries to read job templates from the templates directory. The default location is `templates`, but it can be configured by setting `broccoli.templatesDir`.
+On startup, Cluster Broccoli tries to read job templates from the templates directory. The default location is `templates`, but it can be configured by setting `broccoli.templates.storage.fs.url`.
 
 The directory must contain one sub-directory for each template. These template directories contain a template for a Nomad job (`template.json`) and an optional file with meta information (`meta.json`).
 
