@@ -6,7 +6,7 @@ You can select which one you like by setting `broccoli.instances.storage.type` t
 
 ### File System Storage `fs`
 
-If you want to try Broccoli, you can start with the file system based storage. It requires you to specify a directory where it can store instances as JSON files through `broccoli.instances.storage.url`.
+If you want to try Broccoli, you can start with the file system based storage. It requires you to specify a directory where it can store instances as JSON files through `broccoli.instances.storage.fs.url`.
 
 On startup, Broccoli will lock this folder (by creating a `.lock` file inside) because the file system back-end does not support concurrent access on these files. In case your Broccoli terminated irregularly you might need to check that you have no other Broccoli accessing this folder and delete the `.lock` file manually before restarting. Watch the logs if any data got corrupted or all instances could be loaded correctly. 
 
@@ -14,14 +14,14 @@ On startup, Broccoli will lock this folder (by creating a `.lock` file inside) b
 
 ```
 broccoli.instances.storage.type=fs
-broccoli.instances.storage.url=instances
+broccoli.instances.storage.fs.url=instances
 ```
 
 ### CouchDB Storage `couchdb`
 
 For a production setup it is recommended to use the CouchDB back-end. Also it is guaranteed that you don't end up with corrupted data if Broccoli dies in the middle of a transaction.
 
-On startup, Broccoli will check whether the specified database (specified through `broccoli.instances.storage.url`) is reachable. If it does not exist it will attempt to create it.
+On startup, Broccoli will check whether the specified database is reachable. If it does not exist it will attempt to create it.
 
 Although it would technically be possible to point two Broccoli instances to the same CouchDB database, it is not recommended because one instance will not see the changes that another instance is making. This is why Broccoli is also locking the CouchDB database and refuses to start if another Broccoli is using it already. Locking is done by creating a config entry at `/_config/broccoli/<db_name>`.
 
@@ -29,7 +29,8 @@ Although it would technically be possible to point two Broccoli instances to the
 
 ```
 broccoli.instances.storage.type=couchdb
-broccoli.instances.storage.url=http://localhost:5984/broccoli_instances
+broccoli.instances.storage.couchdb.url=http://localhost:5984
+broccoli.instances.storage.couchdb.dbName=broccoli_instances
 ```
 
 ## Job and Service Status
