@@ -10,6 +10,10 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 * [Instances](#instances)
   * [/api/v1/instances](#apiv1instances)
   * [/api/v1/instances/\<instanceId\>](#apiv1instancesinstanceid)
+* [Authentication](#authentication)
+  * [/api/v1/auth/login](#apiv1authlogin)
+  * [/api/v1/auth/logout](#apiv1authlogout)
+  * [/api/v1/auth/verify](#apiv1authverify)
 * [About](#about)
   * [/api/v1/about](#apiv1about)
 
@@ -375,6 +379,85 @@ curl -X DELETE 'localhost:9000/api/v1/instances/my-http'
 < HTTP/1.1 200 OK
 ```
 
+## Authentication
+
+### /api/v1/auth/login
+
+The login endpoint can be used to obtain a session cookie.
+
+#### POST
+
+**Description:** Provides a session cookie on successful authentication.
+
+**Parameters:** `username`, `password` (as form data)
+
+**Example query:**
+
+```sh
+curl -v -XPOST -F 'username=user' -F 'password=secret' \
+  'localhost:9000/api/v1/auth/login'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Set-Cookie: BROCCOLI_SESS_ID=031685079e88a3562935dc58e39d3b8da3f2ea650xsb2mf_42tm6x1o)7'c.6elirxy89i390yg3xv~8i3aox8mg8kxnhu(acr'25tc; Max-Age=3600; Expires=Sat, 12 Nov 2016 17:13:34 GMT; Path=/; HTTPOnly
+```
+
+### /api/v1/auth/logout
+
+The logout endpoint can be used to invalidate your session.
+
+#### POST
+
+**Description:** Invalidates your session (logout).
+
+**Parameters:** `BROCCOLI_SESS_ID` (as cookie)
+
+**Example query:**
+
+```sh
+curl -v -XPOST --cookie "BROCCOLI_SESS_ID=031685079e88a3562935dc58e39d3b8da3f2ea650xsb2mf_42tm6x1o)7'c.6elirxy89i390yg3xv~8i3aox8mg8kxnhu(acr'25tc" \
+'localhost:9000/api/v1/auth/logout'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Set-Cookie: BROCCOLI_SESS_ID=; Max-Age=-86400; Expires=Fri, 11 Nov 2016 16:46:13 GMT; Path=/; HTTPOnly
+```
+
+### /api/v1/auth/verify
+
+The verify endpoint can be used to check whether your session is still active. If you are logged in it will return your username. If authentication is disabled it will return "anoynmous".
+
+#### GET
+
+**Description:** Checks whether your session is still valid.
+
+**Parameters:** `BROCCOLI_SESS_ID` (as cookie)
+
+**Example query:**
+
+```sh
+curl -v --cookie "BROCCOLI_SESS_ID=031685079e88a3562935dc58e39d3b8da3f2ea650xsb2mf_42tm6x1o)7'c.6elirxy89i390yg3xv~8i3aox8mg8kxnhu(acr'25tc" \
+'localhost:9000/api/v1/auth/verify'
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Set-Cookie: BROCCOLI_SESS_ID=031685079e88a3562935dc58e39d3b8da3f2ea650xsb2mf_42tm6x1o)7'c.6elirxy89i390yg3xv~8i3aox8mg8kxnhu(acr'25tc; Max-Age=3600; Expires=Sat, 12 Nov 2016 17:53:14 GMT; Path=/; HTTPOnly
+< Content-Type: text/plain; charset=utf-8
+```
+
+```
+frank
+```
+
 ## About
 
 ### /api/v1/about
@@ -402,7 +485,7 @@ curl 'localhost:9000/api/v1/about'
 {
   "project": {
     "name": "Cluster Broccoli",
-    "version": "0.5.0"
+    "version": "0.5.0-SNAPSHOT"
   },
   "scala": {
     "version": "2.10.6"
@@ -410,11 +493,12 @@ curl 'localhost:9000/api/v1/about'
   "sbt": {
     "version": "0.13.11"
   },
-  "permissions": {
-    "mode": "operator"
-  },
-  "nomad": {
-    "jobPrefix": "dev"
+  "auth": {
+    "enabled": false,
+    "user": {
+      "name": "anonymous",
+      "role": "administrator"
+    }
   }
 }
 ```
