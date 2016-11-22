@@ -483,22 +483,31 @@ curl 'localhost:9000/api/v1/about'
 
 ```json
 {
-  "project": {
-    "name": "Cluster Broccoli",
-    "version": "0.5.0-SNAPSHOT"
-  },
-  "scala": {
-    "version": "2.10.6"
-  },
-  "sbt": {
-    "version": "0.13.11"
+  "services": {
+    "clusterManager": {
+      "connected": true
+    },
+    "serviceDiscovery": {
+      "connected": false
+    }
   },
   "auth": {
     "enabled": false,
     "user": {
       "name": "anonymous",
-      "role": "administrator"
+      "role": "administrator",
+      "instanceRegex": ".*"
     }
+  },
+  "project": {
+    "name": "Cluster Broccoli",
+    "version": "0.6.0-SNAPSHOT"
+  },
+  "sbt": {
+    "version": "0.13.11"
+  },
+  "scala": {
+    "version": "2.10.6"
   }
 }
 ```
