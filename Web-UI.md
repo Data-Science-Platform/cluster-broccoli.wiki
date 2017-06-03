@@ -4,6 +4,8 @@
 
 Cluster Broccoli comes with a Web UI for creating and managing instances based on templates. It allows you to start and stop jobs as well as explore the services your jobs expose. It show the status of your job (according to Nomad) and the status of your services (according to Consul).
 
+The Web UI requires a WebSocket connection at `/ws`. If you are using a reverse proxy, please make sure to configure it so the WebSocket gets proxied correctly.
+
 ![image](https://cloud.githubusercontent.com/assets/3427394/26752821/f1e2c6a8-4858-11e7-81ed-82afa3017dea.png)
 
 ## Managing Instances
