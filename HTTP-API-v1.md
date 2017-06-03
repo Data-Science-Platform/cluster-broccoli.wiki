@@ -1,4 +1,4 @@
-Cluster Broccoli provides an RESTful HTTP API for managing templates and instances. It is also used by the [Web UI](https://github.com/FRosner/cluster-broccoli/wiki/Web-UI), which utilizes [Restangular](https://github.com/mgonto/restangular) to submit the API calls.
+Cluster Broccoli provides an RESTful HTTP API for managing templates and instances. The [Web UI](https://github.com/FRosner/cluster-broccoli/wiki/Web-UI) uses mostly the same protocol but through a WebSocket connection at `/ws`.
 
 There are two nouns in Cluster Broccoli: Templates and instances. A template is used to spawn new instances replacing variables with specified values. An instance has a status and a set of services. Cluster Broccoli queries Nomad for getting the status of an instance, while using Consul for discovering services associated with it.
 
