@@ -152,7 +152,7 @@ curl 'localhost:9000/api/v1/instances?templateId=http-server'
       "cpu": "250"
     },
     "status": "stopped",
-    "services": {},
+    "services": [],
     "template": {
       "id": "http-server",
       "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
@@ -202,7 +202,7 @@ curl -H 'Content-Type: application/json' \
     "cpu": "250"
   },
   "status": "stopped",
-  "services": {},
+  "services": [],
   "template": {
     "id": "http-server",
     "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
@@ -252,7 +252,7 @@ curl 'localhost:9000/api/v1/instances/my-http'
     "cpu": "250"
   },
   "status": "stopped",
-  "services": {},
+  "services": [],
   "template": {
     "id": "http-server",
     "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
@@ -300,7 +300,7 @@ curl -v -H 'Content-Type: application/json' \
     "cpu": "250"
   },
   "status": "pending",
-  "services": {},
+  "services": [],
   "template": {
     "id": "http-server",
     "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
@@ -342,7 +342,7 @@ curl -v -H 'Content-Type: application/json' \
     "cpu": "50"
   },
   "status": "pending",
-  "services": {},
+  "services": [],
   "template": {
     "id": "http-server",
     "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
