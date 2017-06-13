@@ -26,7 +26,7 @@ The Web UI requires a WebSocket connection at `/ws`. If you are using a reverse 
 
 If you are using Nginx, the configuration would look something like this:
 
-```json
+```hcl
 location /ws {
     proxy_pass http://<url-of-broccoli>;
     proxy_http_version 1.1;
