@@ -410,11 +410,6 @@ curl -X GET 'localhost:9000/api/v1/instances/http-1/tasks'
         "id": "47986b51-88d7-eed6-7796-aec27bbf1953",
         "clientStatus": "running",
         "taskState": "running"
-      },
-      {
-        "id": "047f6913-b3c3-2b19-5cea-ae3f2a2b3e76",
-        "clientStatus": "complete",
-        "taskState": "dead"
       }
     ]
   }
