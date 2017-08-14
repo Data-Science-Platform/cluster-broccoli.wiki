@@ -10,6 +10,7 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
 * [Instances](#instances)
   * [/api/v1/instances](#apiv1instances)
   * [/api/v1/instances/\<instanceId\>](#apiv1instancesinstanceid)
+  * [/api/v1/instances/\<instanceId\>/tasks](#apiv1instancesinstanceidtasks)
 * [Authentication](#authentication)
   * [/api/v1/auth/login](#apiv1authlogin)
   * [/api/v1/auth/logout](#apiv1authlogout)
@@ -92,7 +93,7 @@ The specific templates endpoint is used to get more detailed information about a
 
 **Parameters:** None.
 
-**Example query:** 
+**Example query:**
 
 ```sh
 curl 'localhost:9000/api/v1/templates/jupyter'
@@ -377,6 +378,42 @@ curl -X DELETE 'localhost:9000/api/v1/instances/my-http'
 
 ```
 < HTTP/1.1 200 OK
+```
+
+### /api/v1/instances/\<instanceId\>/tasks
+
+#### GET
+
+**Description:** Gets the allocated tasks of an instance.
+
+**Parameters:** None.
+
+**Example query:**
+
+```sh
+curl -X GET 'localhost:9000/api/v1/instances/
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+```
+
+```json
+[
+  {
+    "name": "http-task",
+    "allocations": [
+      {
+        "id": "47986b51-88d7-eed6-7796-aec27bbf1953",
+        "clientStatus": "running",
+        "taskState": "running"
+      }
+    ]
+  }
+]
 ```
 
 ## Authentication
