@@ -103,11 +103,7 @@ Sometimes you want parameters to be not visible to non-administrators. In this c
 
 ##### Parameter types
 
-Every parameter has a type that is used to properly render the value in the template. Currently, only 2 types are supported - `raw` and `string`:
-* `raw` just replaces the placeholder with the corresponding value
-* `string` converts the value into the valid JSON string
-
-When the parameter type is not explicitly specified `broccoli.parameters.defaultType` is used.
+Every parameter has a type. The parameter value will be rendered according to the type.
 
 ```json
 {
@@ -118,3 +114,12 @@ When the parameter type is not explicitly specified `broccoli.parameters.default
   }
 }
 ```
+
+The following parameter types are supported:
+
+| Type | Description | Input | Output |
+| -------- | ----------- | ------- | ----- |
+| `string` | Convert the value to a valid JSON String. | `{{name}}` | `"Frank"` |
+| `raw` | Insert the value without any conversion. Use with caution! | `{{name}}` | `Frank` |
+
+When the parameter type is not explicitly specified `broccoli.instances.parameters.defaultType` is used.
