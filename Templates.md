@@ -41,17 +41,19 @@ For your convenience you can write the job in [HCL syntax](https://www.nomadproj
 
 ### Meta Information File
 
-Currently you can provide two types of meta information about a template: A description and parameter information.
+Currently you can provide three types of meta information about a template: A description, parameter information and a parameter type.
 
 ```json
 {
   "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
   "parameters": {
     "cpu": {
-      "default": "100"
+      "default": "100",
+      "type": "raw"
     },
     "password": {
-      "secret": true
+      "secret": true,
+      "type": "string"
     }
   }
 }
@@ -94,6 +96,24 @@ Sometimes you want parameters to be not visible to non-administrators. In this c
   "parameters": {
     "password": {
       "secret": true
+    }
+  }
+}
+```
+
+##### Parameter types
+
+Every parameter has a type that is used to properly render the value in the template. Currently, only 2 types are supported - `raw` and `string`:
+* `raw` just replaces the placeholder with the corresponding value
+* `string` converts the value into the valid JSON string
+
+When the parameter type is not explicitly specified `broccoli.parameters.defaultType` is used.
+
+```json
+{
+  "parameters": {
+    "password": {
+      "type": "string"
     }
   }
 }
