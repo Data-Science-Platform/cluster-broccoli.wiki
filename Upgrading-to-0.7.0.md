@@ -17,3 +17,10 @@ In the Docker production image the paths to `templates` and `instances` changed 
 In the 0.7.0 release we introduced parameter types ([#17](https://github.com/FRosner/cluster-broccoli/issues/17)). The default parameter type is `string` which means that all the parameters will be converted to valid JSON strings and therefore will break all existing templates. To make the new release backwards compatible, set `broccoli.instances.parameters.defaultType` to `raw`.
 
 For more details please look at the [parameter types docs](https://github.com/FRosner/cluster-broccoli/wiki/Templates#parameter-types).
+
+## Template storage path
+
+The configuration value for the template storage has changed.
+
+- `broccoli.templates.storage.type` has been removed
+- `broccoli.templates.storage.fs.url` has been moved to `broccoli.templates.path`
