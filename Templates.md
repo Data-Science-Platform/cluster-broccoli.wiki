@@ -119,7 +119,7 @@ The following parameter types are supported:
 
 | Type | Description | Input | Output |
 | -------- | ----------- | ------- | ----- |
-| `string` | Convert the value to a valid JSON String. | `{{name}}` | `"Frank"` |
-| `raw` | Insert the value without any conversion. Use with caution! | `{{name}}` | `Frank` |
+| `string` | Convert the value to a valid JSON String. | `"{{statement}}"` | `"Frank likes \"fish\""` |
+| `raw` | Insert the value without any conversion. Use with caution! | `"{{statement}}"` | `"Frank likes "fish""` |
 
 When the parameter type is not explicitly specified `broccoli.instances.parameters.defaultType` is used.
