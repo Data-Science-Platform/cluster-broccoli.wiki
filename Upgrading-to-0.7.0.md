@@ -14,13 +14,19 @@ In the Docker production image the paths to `templates` and `instances` changed 
 
 ## Default parameter type
 
-In the 0.7.0 release we introduced parameter types ([#17](https://github.com/FRosner/cluster-broccoli/issues/17)). The default parameter type is `string` which means that all quotes inside the parameter values will be escaped. This might break your existing templates if you rely on unescaped quotes. To make the new release backwards compatible, set `broccoli.instances.parameters.defaultType` to `raw`.
+In the 0.7.0 release we introduced parameter types ([#17](https://github.com/FRosner/cluster-broccoli/issues/17)). The default parameter type is `string` which means that all quotes inside the parameter values will be escaped. This might break your existing templates if you rely on unescaped quotes. To make the new release backwards compatible, set `broccoli.instances.parameters.default-type` to `raw`.
 
 For more details please look at the [parameter types docs](https://github.com/FRosner/cluster-broccoli/wiki/Templates#parameter-types).
 
-## Template storage path
+## Configuration Changes
 
-The configuration value for the template storage has changed.
+### Template Storage
 
 - `broccoli.templates.storage.type` has been removed
 - `broccoli.templates.storage.fs.url` has been moved to `broccoli.templates.path`
+
+### Instance Storage
+
+- `broccoli.instances.storage.couchdb.dbName` has been renamed to `broccoli.instances.storage.couchdb.database`
+- `broccoli.instances.storage.fs.url` has been renamed to `broccoli.instances.storage.fs.path`
+- `broccoli.instances.storage.type` has been removed. Switching between different instance storage types is now done by loading the corresponding module. See [`reference.conf`](https://github.com/FRosner/cluster-broccoli/blob/master/server/src/main/resources/reference.conf) for details.
