@@ -41,7 +41,7 @@ For your convenience you can write the job in [HCL syntax](https://www.nomadproj
 
 ### Meta Information File
 
-Currently you can provide three types of meta information about a template: A description, parameter information and a parameter type.
+Currently you can provide two types of meta information about a template: A description and parameter information.
 
 ```json
 {
@@ -72,6 +72,20 @@ The description can be used to briefly describe your template. It will be shown 
 #### Parameter Information
 
 The template file usually contains different parameters. These parameters can have additional properties.
+
+##### Parameter Name
+
+Parameters will be sorted in the UI based on their identifier (e.g. `cpu`). If a parameter name is given (e.g. `CPU Resources`, this one will be shown, otherwise the identifier is used.
+
+```json
+{
+  "parameters": {
+    "cpu": {
+      "name": "CPU Resources"
+    }
+  }
+}
+```
 
 ##### Default Values
 
