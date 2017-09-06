@@ -142,6 +142,6 @@ When the parameter type is not explicitly specified `broccoli.instances.paramete
 
 In order to load new templates you can either restart Broccoli or send `SIGURS2`, which will trigger a hot reload.
 
-```bash
-sudo docker kill -s SIGUSR2 <broccoli-container-id>
+```
+docker kill -s SIGUSR2 <broccoli-container-id>
 ```
