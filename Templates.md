@@ -137,3 +137,11 @@ The following parameter types are supported:
 | `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
 
 When the parameter type is not explicitly specified `broccoli.instances.parameters.defaultType` is used.
+
+## Template Reloading
+
+In order to load new templates you can either restart Broccoli or send `SIGURS2`, which will trigger a hot reload.
+
+```bash
+sudo docker kill -s SIGUSR2 <broccoli-container-id>
+```
