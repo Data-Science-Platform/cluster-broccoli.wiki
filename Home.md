@@ -14,3 +14,4 @@
 ## Upgrading
 
 - [Upgrading to 0.7.0](https://github.com/FRosner/cluster-broccoli/wiki/Upgrading-to-0.7.0)
+- [Upgrading to 0.8.0](https://github.com/FRosner/cluster-broccoli/wiki/Upgrading-to-0.8.0)
