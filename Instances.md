@@ -23,7 +23,7 @@ broccoli.instances.storage.fs.url=instances
 
 #### Description
 
-For a production setup it is recommended to use the CouchDB back-end. Also it is guaranteed that you don't end up with corrupted data if Broccoli dies in the middle of a transaction.
+For a production setup you can use the CouchDB back-end. Also it is guaranteed that you don't end up with corrupted data if Broccoli dies in the middle of a transaction. Note that we only support CouchDB 1.7 at the moment.
 
 On startup, Broccoli will check whether the specified database is reachable. If it does not exist it will attempt to create it.
 
