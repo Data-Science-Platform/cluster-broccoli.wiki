@@ -276,7 +276,7 @@ curl 'localhost:9000/api/v1/instances/my-http'
 
 **Description:** Updates an instance. You can either change the status, update the parameter values or select a new template of an instance.
 
-**Parameters:** `status`, `parameterValues`, `selectedTemplate`.
+**Parameters:** `status`, `parameterValues`, `selectedTemplate`, `periodicJobsToStop`.
 
 **Example query for status update:**
 
@@ -284,40 +284,6 @@ curl 'localhost:9000/api/v1/instances/my-http'
 curl -v -H 'Content-Type: application/json' \
   -X POST -d '{ "status": "running" }' \
   'http://localhost:9000/api/v1/instances/my-http'
-```
-
-**Example return value for status update:**
-
-```
-< HTTP/1.1 200 OK
-< Content-Type: application/json; charset=utf-8
-```
-
-```json
-{
-  "id": "my-http",
-  "parameterValues": {
-    "id": "my-http",
-    "cpu": "250"
-  },
-  "status": "pending",
-  "services": [],
-  "template": {
-    "id": "http-server",
-    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
-    "parameters": [
-      "id",
-      "cpu"
-    ],
-    "parameterInfos": {
-      "cpu": {
-        "name": "cpu",
-        "default": "100"
-      }
-    },
-    "version": "f88dbbdc8249b8e5075598e165aec527"
-  }
-}
 ```
 
 **Example query for parameter values update:**
@@ -328,7 +294,15 @@ curl -v -H 'Content-Type: application/json' \
   'http://localhost:9000/api/v1/instances/my-http'
 ```
 
-**Example return value for parameter values update:**
+**Example query for periodic job stopping:**
+
+```sh
+curl -v -H 'Content-Type: application/json' \
+  -X POST -d '{ "periodicJobsToStop": ["my-curl/periodic-1518168960"] }' \
+  'http://localhost:9000/api/v1/instances/my-curl'
+```
+
+**Example return value:**
 
 ```
 < HTTP/1.1 200 OK
@@ -337,28 +311,59 @@ curl -v -H 'Content-Type: application/json' \
 
 ```json
 {
-  "id": "my-http",
-  "parameterValues": {
-    "id": "my-http",
-    "cpu": "50"
-  },
-  "status": "pending",
-  "services": [],
+  "id": "my-curl",
   "template": {
-    "id": "http-server",
-    "description": "A simple Python HTTP request handler. This class serves files from the current directory and below, directly mapping the directory structure to HTTP requests.",
+    "id": "curl",
+    "description": "A periodic job that sends an HTTP GET request to a specified address every minute.",
     "parameters": [
       "id",
-      "cpu"
+      "URL",
+      "enabled"
     ],
     "parameterInfos": {
-      "cpu": {
-        "name": "cpu",
-        "default": "100"
+      "URL": {
+        "id": "URL",
+        "default": "localhost:8000",
+        "type": "string"
+      },
+      "enabled": {
+        "id": "enabled",
+        "default": "true",
+        "type": "raw"
+      },
+      "id": {
+        "id": "id",
+        "type": "string"
       }
     },
-    "version": "f88dbbdc8249b8e5075598e165aec527"
-  }
+    "version": "300dd858eb5ac74be1f7779b94060df8"
+  },
+  "parameterValues": {
+    "URL": "wttr.in",
+    "id": "my-curl"
+  },
+  "status": "running",
+  "services": [],
+  "periodicRuns": [
+    {
+      "createdBy": "my-curl",
+      "status": "dead",
+      "utcSeconds": 1518168960,
+      "jobName": "my-curl/periodic-1518168960"
+    },
+    {
+      "createdBy": "my-curl",
+      "status": "dead",
+      "utcSeconds": 1518169020,
+      "jobName": "my-curl/periodic-1518169020"
+    },
+    {
+      "createdBy": "my-curl",
+      "status": "dead",
+      "utcSeconds": 1518169080,
+      "jobName": "my-curl/periodic-1518169080"
+    }
+  ]
 }
 ```
 
