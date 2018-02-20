@@ -17,6 +17,9 @@ There are two nouns in Cluster Broccoli: Templates and instances. A template is 
   * [/api/v1/auth/verify](#apiv1authverify)
 * [About](#about)
   * [/api/v1/about](#apiv1about)
+* [Log Download](#log-download)
+  * [/downloads/instances/\<instanceId\>/allocations/\<allocId\>/tasks/\<taskName\>/logs/](#downloadsinstancesinstanceidallocationsallocidtaskstasknamelogs)
+  * [/downloads/instances/\<instanceId\>/periodic/\<periodicJobId\>/allocations/\<allocId\>/tasks/\<taskName\>/logs/](#downloadsinstancesinstanceidperiodicperiodicjobidallocationsallocidtaskstasknamelogs)
 
 ## Templates
 
@@ -552,4 +555,77 @@ curl 'localhost:9000/api/v1/about'
     "version": "2.10.6"
   }
 }
+```
+
+## Log Download
+
+### /downloads/instances/\<instanceId\>/allocations/\<allocId\>/tasks/\<taskName\>/logs/
+
+This endpoint can be used to get task logs for job runs of instances.
+
+#### GET
+
+**Description:** Returns task logs of specified allocation and task. You can specify an offset to only get the latest logs.
+
+**Parameters:** `offset` (optional).
+
+**Example query:**
+
+```sh
+curl -v "localhost:9000/downloads/instances/test-http/allocations/400c652b-8427-2c7e-54dc-93ced0fbc536/tasks/http-task/logs/stdout\?offset\=500KiB"
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: text/plain; charset=utf-8
+```
+
+```
+Starting up http-server, serving ./
+Available on:
+  http://127.0.0.1:8080
+  http://172.27.5.240:8080
+Hit CTRL-C to stop the server
+```
+
+### /downloads/instances/\<instanceId\>/periodic/\<periodicJobId\>/allocations/\<allocId\>/tasks/\<taskName\>/logs/
+
+This endpoint can be used to get task logs for job runs of instances.
+
+#### GET
+
+**Description:** Returns task logs of specified periodic allocation and task. You can specify an offset to only get the latest logs.
+
+**Parameters:** `offset` (optional).
+
+**Example query:**
+
+```sh
+curl -v "localhost:9000/downloads/instances/my-curl/periodic/my-curl/periodic-1519120980/allocations/bcb6ab42-a2cb-2209-f2b4-873564bf678e/tasks/curl-task/logs/stdout?offset=500KiB"
+```
+
+**Example return value:**
+
+```
+< HTTP/1.1 200 OK
+< Content-Type: text/plain; charset=utf-8
+```
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><html>
+<title>Directory listing for /</title>
+<body>
+<h2>Directory listing for /</h2>
+<hr>
+<ul>
+<li><a href="executor.out">executor.out</a>
+<li><a href="local/">local/</a>
+<li><a href="secrets/">secrets/</a>
+<li><a href="tmp/">tmp/</a>
+</ul>
+<hr>
+</body>
+</html>
 ```
