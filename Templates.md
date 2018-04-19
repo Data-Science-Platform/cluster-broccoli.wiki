@@ -71,7 +71,7 @@ The description can be used to briefly describe your template. It will be shown 
 
 #### Parameter Information
 
-The template file usually contains different parameters. These parameters can have additional properties.
+The template file usually contains different parameters. These parameters can have additional properties. Every parameter is required to have a type.
 
 ##### Parameter Name
 
@@ -117,7 +117,7 @@ Sometimes you want parameters to be not visible to non-administrators. In this c
 
 ##### Parameter types
 
-Every parameter has a type. The parameter value will be rendered according to the type.
+Every parameter has to have a type. The parameter value will be rendered according to the type.
 
 ```json
 {
@@ -135,8 +135,8 @@ The following parameter types are supported:
 | -------- | ----------- | ------- | ----- |
 | `string` | Escape quotes to safely use inside JSON string. | `{{x}}` | `\"foo\"` |
 | `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
-
-When the parameter type is not explicitly specified `broccoli.instances.parameters.defaultType` is used.
+| `integer` | 32 bit precision integer number | `{{x}}` | 5 |
+| `decimal` | 64 bit precision double number | `{{x}}` | 10.5
 
 ## Template Reloading
 
