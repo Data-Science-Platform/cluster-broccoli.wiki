@@ -135,8 +135,8 @@ The following parameter types are supported:
 | -------- | ----------- | ------- | ----- |
 | `string` | Escape quotes to safely use inside JSON string. | `{{x}}` | `\"foo\"` |
 | `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
-| `integer` | 32 bit precision integer number | `{{x}}` | 5 |
-| `decimal` | 64 bit precision double number | `{{x}}` | 10.5
+| `integer` | 32 bit precision integer number | `{{x}}` | `5` |
+| `decimal` | 64 bit precision double number | `{{x}}` | `10.5` |
 
 ## Template Reloading
 
