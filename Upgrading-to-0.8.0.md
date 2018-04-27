@@ -8,7 +8,7 @@ The `meta.json` file is no longer supported. You need to provide a `template.con
 
 As we are changing the way templates are rendered, supporting different parameter types, it is now mandatory to specify every parameter and at least its type in the `template.conf`.
 
-Thus, old instances which have been created from templates without explicit parameter types in `template.conf` have to be converted. You can use `script/instances-0.7.0-to-0.8.0_add_types.py` to upgrade those legacy instances  and `script/templates-0.7.0-to-0.8.0.py` to upgrade templates, respectively. Please create a back-up of your files before running the scripts. Keep in mind that those scripts only work for the filesystem instance storage.
+Thus, old instances which have been created from templates without explicit parameter types in `template.conf` have to be converted. You can use `script/instances-0.7.0-to-0.8.0.py` to upgrade those legacy instances  and `script/templates-0.7.0-to-0.8.0.py` to upgrade templates, respectively. Please create a back-up of your files before running the scripts. Keep in mind that those scripts only work for the filesystem instance storage.
 
 # Configuration Changes
 
