@@ -4,7 +4,9 @@
 
 Cluster Broccoli comes with a Web UI for creating and managing instances based on templates. It allows you to start and stop jobs as well as explore the services your jobs expose. It show the status of your job (according to Nomad) and the status of your services (according to Consul).
 
-![image](https://cloud.githubusercontent.com/assets/3427394/26752821/f1e2c6a8-4858-11e7-81ed-82afa3017dea.png)
+![image](https://user-images.githubusercontent.com/3427394/39364037-cabf4e3a-4a2c-11e8-8267-e197c8d5c0ef.png)
+
+![image](https://user-images.githubusercontent.com/3427394/39364049-d79d1fd8-4a2c-11e8-85f8-59f539b54f9a.png)
 
 ## Managing Instances
 
