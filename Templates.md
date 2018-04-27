@@ -22,7 +22,7 @@ templates
 
 ### Nomad JSON Template File
 
-The template file is basically a [Nomad job file in JSON format](https://www.nomadproject.io/docs/jobspec/json.html). In order to allow for customization (e.g. launching multiple instances of the same job with different names or settings), you can add parameters. A parameter is enclosed in two curly brackets (`{{...}}`).
+The template file is a Jinja2 template of a [Nomad job file in JSON format](https://www.nomadproject.io/docs/jobspec/json.html). In order to allow for customization (e.g. launching multiple instances of the same job with different names or settings), you can add parameters. A parameter is enclosed in two curly brackets (`{{...}}`). For more details about the template syntax please refer to the [Jinja2](http://jinja.pocoo.org/) and [Jinjava](https://github.com/HubSpot/jinjava/) documentation.
 
 Each template has to have at least a parameterized job ID:
 
@@ -38,6 +38,8 @@ Each template has to have at least a parameterized job ID:
 ```
 
 For your convenience you can write the job in [HCL syntax](https://www.nomadproject.io/docs/jobspec/index.html) and convert it using `nomad run -output template.hcl > template.json`.
+
+**Note:** Nomad jobs have a [template stanza](https://www.nomadproject.io/docs/job-specification/template.html) that uses Consul Template. Both Jinja2 and Consul Template use curly brackets for variables by default. To resolve the conflict between template engines, one can use Nomad's [LeftDelim](https://www.nomadproject.io/api/json-jobs.html#leftdelim) and [RightDelim](https://www.nomadproject.io/api/json-jobs.html#rightdelim) parameters to change Consul Template's syntax (requires Nomad >= 0.5.5).
 
 ### Meta Information File
 
@@ -71,7 +73,30 @@ The description can be used to briefly describe your template. It will be shown 
 
 #### Parameter Information
 
-The template file usually contains different parameters. These parameters can have additional properties. Every parameter is required to have a type.
+The template file usually contains different parameters. For a parameter to be rendered correctly, it needs to be specified within the `template.conf` file. Every parameter can have additional properties, however it is required to have a type.
+
+##### Parameter types
+
+Every parameter has to have a type. The parameter value will be rendered according to the type.
+
+```json
+{
+  "parameters": {
+    "password": {
+      "type": "string"
+    }
+  }
+}
+```
+
+The following parameter types are supported:
+
+| Type | Description | Input | Output |
+| -------- | ----------- | ------- | ----- |
+| `string` | Escape quotes to safely use inside JSON string. | `{{x}}` | `\"foo\"` |
+| `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
+| `integer` | 32 bit precision integer number | `{{x}}` | `5` |
+| `decimal` | 64 bit precision double number | `{{x}}` | `10.5` |
 
 ##### Parameter Name
 
@@ -114,29 +139,6 @@ Sometimes you want parameters to be not visible to non-administrators. In this c
   }
 }
 ```
-
-##### Parameter types
-
-Every parameter has to have a type. The parameter value will be rendered according to the type.
-
-```json
-{
-  "parameters": {
-    "password": {
-      "type": "string"
-    }
-  }
-}
-```
-
-The following parameter types are supported:
-
-| Type | Description | Input | Output |
-| -------- | ----------- | ------- | ----- |
-| `string` | Escape quotes to safely use inside JSON string. | `{{x}}` | `\"foo\"` |
-| `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
-| `integer` | 32 bit precision integer number | `{{x}}` | `5` |
-| `decimal` | 64 bit precision double number | `{{x}}` | `10.5` |
 
 ## Template Reloading
 
