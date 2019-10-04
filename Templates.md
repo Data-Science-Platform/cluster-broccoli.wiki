@@ -147,3 +147,12 @@ In order to load new templates you can either restart Broccoli or send `SIGURS2`
 ```
 docker kill -s SIGUSR2 <broccoli-container-id>
 ```
+
+Another method to refresh templates was added since [#20](https://github.com/Data-Science-Platform/cluster-broccoli/pull/20). The HTTP endpoint `/api/v1/templates/refresh` can be used to send a request with the following format:
+```
+{
+    "token": "<refresh_token>",
+    "returnTemplates": true
+}
+```
+The `token` is the `templates.reload-token` specified in application.conf. The `token` is used to authorize the request. The `returnTemplates` parameter specified if the request should return the newly loaded templates or just a `200 OK` response
