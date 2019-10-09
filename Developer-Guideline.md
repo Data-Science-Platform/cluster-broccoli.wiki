@@ -11,6 +11,7 @@ Useful Commands
 * To run the server locally `sbt server/run`. Starts the server at [localhost:9000](http://localhost:9000).
 * To run the unit tests for the backend: `sbt server/test`.
 * To run the unit tests for the frontend: `sbt webui/yarnTest`.
+* To run the Scala-based integration tests: `sbt it:test`. The other tests run using the [http-api-tester](https://github.com/Data-Science-Platform/http-api-tester) and will be migrated in the future.
 * To validate formatting for Scala source: `./scalafmt --test`
 * To validate formatting for Elm source: `sbt webui/yarnFormatValidate`.
 
