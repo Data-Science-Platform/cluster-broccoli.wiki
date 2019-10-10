@@ -15,7 +15,7 @@ templates
 │   └── template.json
 └── zeppelin
     ├── template.conf
-    └── template.json
+    └── template.hcl
 ```
 
 ## Template Definition
@@ -40,6 +40,9 @@ Each template has to have at least a parameterized job ID:
 For your convenience you can write the job in [HCL syntax](https://www.nomadproject.io/docs/jobspec/index.html) and convert it using `nomad run -output template.hcl > template.json`.
 
 **Note:** Nomad jobs have a [template stanza](https://www.nomadproject.io/docs/job-specification/template.html) that uses Consul Template. Both Jinja2 and Consul Template use curly brackets for variables by default. To resolve the conflict between template engines, one can use Nomad's [LeftDelim](https://www.nomadproject.io/api/json-jobs.html#leftdelim) and [RightDelim](https://www.nomadproject.io/api/json-jobs.html#rightdelim) parameters to change Consul Template's syntax (requires Nomad >= 0.5.5).
+
+### Nomad HCL Template File
+Alternatively, if you are using a nomad version >= 0.8.3 you can write HCL templates directly with the same templating syntax as above. The order of picking templates from the folder is: JSON, HCL. So if both files are present the JSON file takes preference. See GitHub [issue](https://github.com/Data-Science-Platform/cluster-broccoli/issues/17) for more details on how this is implemented. Both templates follow the same rules.
 
 ### Meta Information File
 
