@@ -82,7 +82,7 @@ The template file usually contains different parameters. For a parameter to be r
 
 Every parameter has to have a type. The parameter value will be rendered according to the type.
 
-```
+```json
 {
   "parameters": {
     "password": {
@@ -104,7 +104,7 @@ The following parameter types are supported:
 
 The `list` types works a little differently than the others. The actual value that is replaced inside the template file is still a simple type such as a `string` or an `integer`. The difference lies in how it is rendered to the in the Broccoli UI. A list parameter type gets rendered as a drop down single select list using which you can restrict the user to the specified values. On submission, the selected value goes back to the backend as a simple type. A list of strings can be specified statically or dynamically. For this reason every list must have a provider. A list type is specified as below:
 
-```json
+```
 type {
   name = "list"
   metadata = {
