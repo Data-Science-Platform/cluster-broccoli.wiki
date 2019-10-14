@@ -82,7 +82,7 @@ The template file usually contains different parameters. For a parameter to be r
 
 Every parameter has to have a type. The parameter value will be rendered according to the type.
 
-```json
+```
 {
   "parameters": {
     "password": {
