@@ -100,6 +100,27 @@ The following parameter types are supported:
 | `raw` | Insert the value without any conversion. Use with caution! | `{{x}}` | `"foo"` |
 | `integer` | 32 bit precision integer number | `{{x}}` | `5` |
 | `decimal` | 64 bit precision double number | `{{x}}` | `10.5` |
+| `list` | Lists of any of the simple types | `{{x}}` | `10` |
+
+The `list` types works a little differently than the others. The actual value that is replaced inside the template file is still a simple type such as a `string` or an `integer`. The difference lies in how it is rendered to the in the Broccoli UI. A list parameter type gets rendered as a drop down single select list using which you can restrict the user to the specified values. On submission, the selected value goes back to the backend as a simple type. A list of strings can be specified statically or dynamically. For this reason every list must have a provider. A list type is specified as below:
+
+```json
+type {
+  name = "list"
+  metadata = {
+    provider = "StaticIntListProvider"
+    values = [1, 2, 3, 4, 5]
+  }
+}
+```
+
+At present the following list providers are supported:
+
+* `StaticIntListProvider`
+* `StaticDoubleListProvider`
+* `StaticStringListProvider`
+
+In the future dynamic providers such as those for ldap groups could be added.
 
 ##### Parameter Name
 
